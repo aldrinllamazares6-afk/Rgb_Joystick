@@ -1,0 +1,45 @@
+#define JOYSTICK_VRX A0
+#define JOYSTICK_VRY A1
+#define JOYSTICK_SW 2
+
+#define RED_PIN 9
+#define GREEN_PIN 10
+#define BLUE_PIN 11
+
+const int defaultRed = 128;
+const int defaultGreen = 0;
+const int defaultBlue = 128;
+
+  void setup()  {
+
+      pinMode(JOYSTICK_SW, INPUT_PULLUP);
+
+      pinMode(RED_PIN, OUTPUT);
+      pinMode(GREEN_PIN, OUTPUT);
+      pinMode(BLUE_PIN, OUTPUT);
+  }
+
+  void loop() {
+
+      if (digitalRead(JOYSTICK_SW) == LOW)  {
+
+          analogWrite(RED_PIN, defaultRed);
+          analogWrite(GREEN_PIN, defaultGreen);
+          analogWrite(BLUE_PIN, defaultBlue);
+      } else {
+          int xValue = analogRead(JOYSTICK_VRX);
+          int yValue = analogRead(JOYSTICK_VRY);
+
+          int redBrightness = map(xValue, 0, 1023, 0, 255);
+          int greenBrightness = map(yValue, 0, 1023, 0, 255);
+          int blueBrightness = map((xValue + yValue) / 2, 0, 1023, 0, 255);
+
+          analogWrite(RED_PIN, redBrightness);
+          analogWrite(GREEN_PIN, greenBrightness);
+          analogWrite(BLUE_PIN, blueBrightness);
+
+      }
+
+      delay(50);
+    
+  }
